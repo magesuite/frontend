@@ -2,7 +2,6 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <preference for="MageSuite\Frontend\Service\Breadcrumb\BreadcrumbCategoryFinderInterface" type="MageSuite\Frontend\Service\Breadcrumb\FirstCategoryFinder"/>
     <preference for="Magento\Catalog\Model\Product\Image" type="MageSuite\Frontend\Model\Product\Image"/>
-    <preference for="Magento\ConfigurableProduct\Model\Product\Type\Configurable" type="MageSuite\Frontend\Model\Product\Type\Configurable"/>
     <preference for="MageSuite\Frontend\Service\AssetLocator" type="MageSuite\Frontend\Service\MagentoAssetLocator"/>
     <preference for="Magento\Catalog\Controller\Adminhtml\Category\Save" type="MageSuite\Frontend\Controller\Adminhtml\Category\Save"/>
     <preference for="Magento\Catalog\Pricing\Price\MinimalPriceCalculatorInterface" type="MageSuite\Frontend\Pricing\Price\MinimalFinalPriceCalculator"/>
@@ -22,6 +21,10 @@
 
     <type name="Magento\Framework\View\Asset\MergeService">
         <plugin name="disable_clean_merged_js_css" type="MageSuite\Frontend\Plugin\DisableCleanMergedJsCss" sortOrder="1"/>
+    </type>
+
+    <type name="Magento\ConfigurableProduct\Model\Product\Type\Configurable">
+        <plugin name="return_only_in_stock_salable_used_products" type="MageSuite\Frontend\Plugin\ConfigurableProduct\Model\Product\Type\Configurable\ReturnOnlyInStockSalableUsedProducts" sortOrder="10"/>
     </type>
 
     <type name="Magento\Catalog\Model\Category\DataProvider">
